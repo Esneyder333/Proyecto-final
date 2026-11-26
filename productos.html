@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | El Hangar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/navegacion.js" defer></script>
+</head>
+<body class="pagina-terminal">
+
+<header class="encabezado">
+    <a class="marca" href="index.html">
+        <span class="marca-icono">✈</span>
+        <span>
+            <strong>EL HANGAR</strong>
+            <small>DONDE DESPEGA EL SABOR</small>
+        </span>
+    </a>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a class="activo" href="productos.html">Productos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="acerca.html">Nosotros</a>
+        <a href="mapa.html">Ubicación</a>
+        <a href="cuenta.html" data-enlace-cuenta>Iniciar sesión</a>
+    </nav>
+</header>
+
+<main class="terminal-layout">
+
+    <section class="catalogo-terminal">
+        <div class="terminal-barra">
+            <div>
+                <span class="texto-superior">✦ CENTRO DE MANDO / SELECCIÓN</span>
+                <h2>Terminal de <span>Productos</span></h2>
+            </div>
+            <span class="sello">✈ EL HANGAR</span>
+        </div>
+
+        <p id="mensaje" role="status">Cargando productos...</p>
+
+        <div id="lista-productos" class="lista-productos"></div>
+    </section>
+
+    <aside class="panel-pedido">
+        <div class="estimado-carga">
+            <div>
+                <span>ESTIMADO DE CARGA</span>
+                <small id="cantidad-articulos">0 artículos seleccionados</small>
+            </div>
+            <strong id="total-catalogo">$0</strong>
+        </div>
+
+        <section id="ticket-pedido" class="ticket-seccion">
+            <div class="ticket">
+                <div class="ticket-cabecera">
+                    <span class="ticket-logo">✈</span>
+                    <div>
+                        <h2>EL HANGAR</h2>
+                        <p>TIQUETE DE PRODUCTOS</p>
+                    </div>
+                </div>
+
+                <div class="ticket-linea"></div>
+
+                <span class="ticket-etiqueta">RESUMEN DE CARGA</span>
+
+                <div id="detalle-ticket"></div>
+
+                <div class="ticket-linea"></div>
+
+                <div class="ticket-total">
+                    <span>TOTAL DEL PEDIDO</span>
+                    <strong id="total-ticket">$0</strong>
+                </div>
+
+                <p id="saludo-cliente" class="ticket-nota"></p>
+
+                <label for="medio-pago">MEDIO DE PAGO</label>
+                <select id="medio-pago">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                </select>
+
+                <button type="button" id="finalizar-pedido" class="boton-finalizar">
+                    FINALIZAR PEDIDO ↗
+                </button>
+                <p class="ticket-nota">
+                    Después de iniciar sesión y confirmar el pedido, podrás seguirlo en
+                    <a href="cuenta.html" data-enlace-cuenta>Iniciar sesión</a>.
+                </p>
+            </div>
+        </section>
+    </aside>
+
+</main>
+
+<dialog id="dialogo-inicio-sesion" class="dialogo-compra" aria-labelledby="titulo-dialogo-compra">
+    <button type="button" class="dialogo-compra-cerrar" aria-label="Cerrar">×</button>
+    <span class="texto-superior">✦ TU PEDIDO ✦</span>
+    <h2 id="titulo-dialogo-compra">Inicia sesión para comprar</h2>
+    <p>Tu selección se conservará. Inicia sesión o crea una cuenta para confirmar el pedido.</p>
+    <a class="dialogo-compra-boton" href="cuenta.html?volver=productos">Iniciar sesión</a>
+</dialog>
+
+<script src="js/script.js"></script>
+</body>
+</html>

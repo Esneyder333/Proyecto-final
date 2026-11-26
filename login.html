@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso | El Hangar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/navegacion.js" defer></script>
+</head>
+<body class="pagina-login">
+
+<header class="encabezado">
+    <a class="marca" href="index.html">
+        <span class="marca-icono">✈</span>
+        <span>
+            <strong>EL HANGAR</strong>
+            <small>DONDE DESPEGA EL SABOR</small>
+        </span>
+    </a>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="acerca.html">Nosotros</a>
+        <a href="mapa.html">Ubicación</a>
+        <a href="cuenta.html" data-enlace-cuenta>Iniciar sesión</a>
+    </nav>
+</header>
+
+<main class="login-main">
+    <section class="login-tarjeta">
+        <span class="etiqueta">✦ TORRE DE CONTROL ✦</span>
+        <h1>Acceso <span>administrador</span></h1>
+        <p>Ingresa para ver las ventas, los clientes y los proveedores.</p>
+
+        <form id="form-login" autocomplete="on">
+            <label for="usuario">USUARIO</label>
+            <input type="text" id="usuario" name="usuario" autocomplete="username" required autofocus>
+
+            <label for="clave">CLAVE</label>
+            <input type="password" id="clave" name="clave" autocomplete="current-password" required>
+
+            <button type="submit" id="entrar" class="boton-login">ENTRAR ↗</button>
+
+            <p id="error-login" class="mensaje-error" role="alert" hidden></p>
+        </form>
+
+        <a class="login-volver" href="index.html">← Volver al inicio</a>
+    </section>
+</main>
+
+<script src="js/login.js"></script>
+</body>
+</html>

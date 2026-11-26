@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta | El Hangar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/navegacion.js" defer></script>
+<style>
+    .pedido { border:1px solid var(--border); border-radius:12px; padding:.9rem 1rem; margin-top:.8rem; background:var(--surface-2); text-align:left; }
+    .pedido-cab { display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; align-items:center; }
+    .pedido p { color:var(--muted); margin:.4rem 0 0; }
+    .insignias { display:flex; gap:.4rem; flex-wrap:wrap; }
+    .insignia { font-size:.75rem; font-weight:700; padding:.2rem .6rem; border-radius:999px; border:1px solid currentColor; }
+    .i-pendiente { color:#eab447; } .i-entregado { color:#7bc67e; } .i-cancelado { color:#e56b6f; }
+    .i-pagado { color:#5aa9e6; } .i-sinpagar { color:#a5abb4; }
+    /* Pantalla ancha: pedidos a la izquierda, datos y clave a la derecha */
+    #vista-cuenta { width:min(1200px, 94vw); max-width:none; text-align:left; }
+    .cuenta-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:2rem; margin-top:1rem; align-items:start; }
+    .cuenta-col h2 { font-size:1.1rem; margin-bottom:.4rem; }
+    .dos-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    #pedidos { max-height:60vh; overflow-y:auto; overscroll-behavior:contain; padding-right:.4rem; }
+    @media (max-width:850px) { .cuenta-grid, .dos-col { grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="pagina-login">
+
+<header class="encabezado">
+    <a class="marca" href="index.html">
+        <span class="marca-icono">✈</span>
+        <span><strong>EL HANGAR</strong><small>DONDE DESPEGA EL SABOR</small></span>
+    </a>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="acerca.html">Nosotros</a>
+        <a href="mapa.html">Ubicación</a>
+        <a class="activo" href="cuenta.html" data-enlace-cuenta>Iniciar sesión</a>
+    </nav>
+</header>
+
+<main class="login-main">
+
+    <!-- Visible si NO hay sesión -->
+    <section class="login-tarjeta" id="vista-acceso" hidden>
+        <span class="etiqueta">✦ PASAJEROS ✦</span>
+        <h1 id="titulo-acceso">Inicia <span>sesión</span></h1>
+
+        <form id="form-cuenta">
+            <div id="campos-registro" hidden>
+                <label for="nombre">NOMBRE</label>
+                <input type="text" id="nombre" maxlength="100" autocomplete="name">
+                <label for="telefono">TELÉFONO</label>
+                <input type="tel" id="telefono" maxlength="20" autocomplete="tel">
+            </div>
+
+            <label for="email">CORREO</label>
+            <input type="email" id="email" autocomplete="email" required>
+
+            <label for="clave">CLAVE</label>
+            <input type="password" id="clave" autocomplete="current-password" required>
+
+            <button type="submit" id="enviar" class="boton-login">ENTRAR ↗</button>
+            <p id="error" class="mensaje-error" role="alert" hidden></p>
+        </form>
+
+        <a class="login-volver" href="#" id="cambiar">¿No tienes cuenta? Regístrate</a>
+    </section>
+
+    <!-- Visible si HAY sesión -->
+    <section class="login-tarjeta" id="vista-cuenta" hidden>
+        <span class="etiqueta">✦ MI CUENTA ✦</span>
+        <h1>Hola, <span id="saludo"></span></h1>
+        <p><a href="productos.html">Ir a los productos ↗</a></p>
+
+        <div class="cuenta-grid">
+            <div class="cuenta-col">
+                <h2>Mis pedidos</h2>
+                <div id="pedidos"><p>Cargando...</p></div>
+            </div>
+
+            <div class="cuenta-col">
+                <h2>Mis datos</h2>
+                <form id="form-perfil">
+                    <div class="dos-col">
+                        <div>
+                            <label for="p-nombre">NOMBRE</label>
+                            <input type="text" id="p-nombre" maxlength="100" required>
+                        </div>
+                        <div>
+                            <label for="p-telefono">TELÉFONO</label>
+                            <input type="tel" id="p-telefono" maxlength="20" required>
+                        </div>
+                    </div>
+                    <label for="p-email">CORREO</label>
+                    <input type="email" id="p-email" required>
+                    <button type="submit" class="boton-login">GUARDAR DATOS</button>
+                </form>
+
+                <h2 style="margin-top:1.2rem">Cambiar clave</h2>
+                <form id="form-clave">
+                    <div class="dos-col">
+                        <div>
+                            <label for="c-actual">CLAVE ACTUAL</label>
+                            <input type="password" id="c-actual" autocomplete="current-password" required>
+                        </div>
+                        <div>
+                            <label for="c-nueva">CLAVE NUEVA (MÍN. 6)</label>
+                            <input type="password" id="c-nueva" autocomplete="new-password" minlength="6" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="boton-login">CAMBIAR CLAVE</button>
+                </form>
+            </div>
+        </div>
+
+        <p id="msg-cuenta" role="status" style="margin-top:.6rem;min-height:1.2em"></p>
+
+        <button type="button" id="salir" class="boton-login" style="margin-top:.6rem">CERRAR SESIÓN</button>
+    </section>
+    <p class="login-volver" id="acceso-admin"><a href="login.html">Acceso administrador</a></p>
+</main>
+
+<script src="js/cuenta.js"></script>
+</body>
+</html>
